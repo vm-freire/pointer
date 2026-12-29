@@ -21,7 +21,6 @@ export const NOMES = {
   cebola: 'cebola roxa', picles: 'picles agridoce', molho: 'molho especial', cebola_car: 'cebola caramelizada', barbecue: 'barbecue',
   frango: 'frango empanado 170 g', pao_cima: 'pão brioche', piscina: 'piscina de cheddar', farofa: 'farofa de bacon', batata: 'batata crinkle 170 g',
 };
-export const PORCOES = ['Batata com cheddar e bacon', 'Bolinho de costela defumada', 'Bolinho de carne seca', 'Isca de tilápia', 'Calabresa acebolada', 'Mandioca frita', 'Raquete de frango', 'Picanha'];
 // [abre, fecha] em horas; 24 = meia-noite. 0 = domingo
 export const HORAS = { 0: [15, 22], 1: [8, 18], 2: [8, 18], 3: [8, 22], 4: [8, 22], 5: [8, 22.5], 6: [18, 23] };
 export const ESPECIAIS = { '2026-12-28': [8, 22.5], '2026-12-29': [8, 22.5], '2026-12-30': [9, 22.5], '2026-12-31': null, '2027-01-01': [18, 24], '2027-01-02': [18, 24], '2027-01-03': [18, 23] };

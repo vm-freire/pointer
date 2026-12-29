@@ -14,7 +14,6 @@
 <link rel="canonical" href="https://pointer-orcin.vercel.app/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/models/comida.glb" as="fetch" crossorigin>
 <link rel="stylesheet" href="/src/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Hamburgueria e Choperia Pointer","url":"https://pointer-orcin.vercel.app/","image":"https://pointer-orcin.vercel.app/media/og.jpg","telephone":"+55 43 99655-0272","servesCuisine":["Hambúrguer","Chopp","Sorvete"],"address":{"@type":"PostalAddress","streetAddress":"Rua Mato Grosso, 112","addressLocality":"Rosário do Ivaí","addressRegion":"PR","postalCode":"86850-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-24.2556663,"longitude":-51.2505983},"sameAs":["https://www.instagram.com/hamburgueriachoperiapointer/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday"],"opens":"08:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"15:00","closes":"22:00"}]}
@@ -26,7 +25,7 @@
 
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Pointer, voltar ao início"></a>
-  <nav aria-label="Principal"><a href="#lanches">Lanches</a><a href="#chopp">Chopp</a><a href="#sorvete">Sorvete</a><a href="#entrega">Entrega</a><a href="#chegar">Onde fica</a></nav>
+  <nav aria-label="Principal"><a href="#lanches">Lanches</a><a href="#chopp">Chopp</a><a href="#sorvete">Sorvete</a><a href="#porcoes">Porções</a><a href="#entrega">Entrega</a><a href="#chegar">Onde fica</a></nav>
   <a class="botao bt-zap" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
 </header>
 
@@ -36,7 +35,7 @@
     <h1 class="letreiro z-atras" data-letras="pointer"><span class="so-leitor">Pointer, hamburgueria e choperia</span></h1>
     <div class="vaga3d"></div>
     <div class="ui inicio-ui">
-      <p class="chamada">Hambúrguer de 170 g na chapa, chopp gelado e entrega em Rosário do Ivaí.</p>
+      <p class="chamada">Hambúrguer de 170 g na chapa, porções, chopp gelado e entrega em Rosário do Ivaí.</p>
       <a class="botao grande" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
       <p class="selo selo-nota"><b>4,7</b><span>no Google</span></p>
       <p class="selo selo-peso"><b>170 g</b><span>cada carne</span></p>
@@ -89,12 +88,12 @@
   <div class="palco">
     <h2 class="letreiro chopp-letra" data-letras="chopp"><span class="so-leitor">Chopp Brahma</span></h2>
     <canvas class="chopp-tela" width="880" height="1100" role="img" aria-label="Caneca congelada enchendo na chopeira até o colarinho transbordar"></canvas>
-    <div class="ui chopp-ui"><img class="brahma" src="/media/brahma.webp" width="640" height="335" alt="Brahma" loading="lazy"><p data-passo="0">Caneca saindo do gelo.</p><p data-passo="1">Torneira aberta, copo girando.</p><p data-passo="2">Colarinho do jeito certo.</p><small>Aprecie com moderação. Só para maiores de 18.</small></div>
-    <div class="espuma" data-onda="#FFF6E4" aria-hidden="true"></div>
+    <div class="ui chopp-ui"><img class="brahma" src="/media/brahma.webp" width="640" height="335" alt="Brahma"><p data-passo="0">Caneca saindo do gelo.</p><p data-passo="1">Torneira aberta, copo girando.</p><p data-passo="2">Colarinho do jeito certo.</p><small>Aprecie com moderação. Só para maiores de 18.</small></div>
   </div>
 </section>
 
 <section id="sorvete" class="cena sorvete" data-cena="sorvete">
+  <div class="espuma" data-onda="#FFF6E4" aria-hidden="true"></div>
   <div class="palco">
     <div class="vaga3d"></div>
     <div class="ui sorvete-ui">
@@ -106,10 +105,13 @@
   </div>
 </section>
 
-<section class="porcoes" aria-label="Porções"><h2 class="so-leitor">Porções</h2><div class="fita"><div class="fita-t"></div></div></section>
+<section id="porcoes" class="porcoes">
+  <div class="porcoes-t"><h2>E tem porção.</h2><div><p>Pra dividir na mesa, com o chopp do lado.</p><a class="botao" data-zap="Oi! Quais porções vocês têm hoje?"><span>Perguntar as porções</span></a></div></div>
+  <div class="fita" aria-hidden="true"><div class="fita-t"></div></div>
+</section>
 
 <section id="entrega" class="cena entrega" data-cena="entrega">
-  <svg class="rua" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg class="rua" preserveAspectRatio="none" aria-hidden="true"></svg><div class="rastro" aria-hidden="true"><svg preserveAspectRatio="none"></svg></div>
   <div class="entrega-pista">
     <h2 class="passo p1"><span>Saiu da chapa.</span></h2>
     <figure class="foto f1"><img src="/media/cena-chapa.webp" alt="Hambúrguer na chapa com brasa" loading="lazy"></figure>
