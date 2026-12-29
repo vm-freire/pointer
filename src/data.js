@@ -5,7 +5,6 @@ export const CASA = {
   insta: 'https://www.instagram.com/hamburgueriachoperiapointer/',
   rua: 'Rua Mato Grosso, 112', cidade: 'Centro, Rosário do Ivaí, PR',
   lat: -24.2556663, lng: -51.2505983,
-  chopp: 'Chopp', // vira "Chopp Brahma" quando o distribuidor autorizar
 };
 export const LANCHES = [
   { id: 'tradicional', nome: 'Tradicional', fundo: '#F6E2B8', letra: '#E8681A', texto: '#1A1512', nota: 'Pão, carne e cheddar. Nada pra esconder.' },

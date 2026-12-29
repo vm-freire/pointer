@@ -2,7 +2,7 @@
 import sys,os,time,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import studio as S;which=sys.argv[-1];s=S.reset();from extras import *
 R=json.load(open(os.path.join(os.path.dirname(OUT),'..','..','src','recipes.json'),encoding='utf8'));ALT=R['alt'];REC={l['id']:l['camadas'] for l in R['lanches']}
-F={'pao_base':bun_bottom,'carne':patty,'frango':chicken,'cheddar':lambda:cheese('cheddar','#F59A17',1),'prato':lambda:cheese('prato','#F7CF63',4),'alface':lettuce,'tomate':tomato,'picles':pickles,'cebola':onion,'bacon':bacon,'cebola_car':caramel,'maionese':lambda:sauce('maionese','#FBF0D8',3),'molho':lambda:sauce('molho','#EFA878',9),'barbecue':lambda:sauce('barbecue','#4A150A',14,.95,.06,.26,.12)}
+F={'pao_base':bun_bottom,'carne':patty,'frango':chicken,'cheddar':lambda:cheese('cheddar','#F59A17',1),'prato':lambda:cheese('prato','#F7CF63',4),'alface':lettuce,'tomate':tomato,'picles':pickles,'cebola':onion,'bacon':bacon,'cebola_car':caramel,'maionese':lambda:sauce('maionese','#FBF0D8',3,.9,.07,.05),'molho':lambda:sauce('molho','#EFA878',9),'barbecue':lambda:sauce('barbecue','#4A150A',14,.95,.06,.26,.12)}
 CA={}
 def novo(k):
     b=k.rstrip('0123456789')

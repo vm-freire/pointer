@@ -269,7 +269,7 @@ def lettuce(name='alface',seed=0):
         for j in range(sg):
             a=TAU*j/sg;e=1.2+.13*noise.noise(Vector((math.cos(a)*1.4+seed,math.sin(a)*1.4,3)));r=.15+(e-.15)*t;k=max(0,(t-.42)/.58)**1.5
             n1=noise.noise(Vector((math.cos(a)*3.1+seed,math.sin(a)*3.1,1)));n2=noise.noise(Vector((math.cos(a)*7,math.sin(a)*7+seed,5)))
-            z=k*(.13*math.sin(a*13+4*n1)+.085*math.sin(a*29+5*n2+2)+.045*math.sin(a*53+3*n1))-.15*max(0,t-.72)**1.2*2+.015*fbm(math.cos(a)*r,math.sin(a)*r,0,5,3,seed)
+            z=k*(.115*math.sin(a*12+3*n1)+.045*math.sin(a*27+4*n2+2)+.014*math.sin(a*49+3*n1))-.15*max(0,t-.72)**1.2*2+.015*fbm(math.cos(a)*r,math.sin(a)*r,0,5,3,seed)
             rr=r+k*(.05*math.sin(a*21+3*n2)+.03*math.sin(a*47));V.append((rr*math.cos(a),rr*math.sin(a),z+.06))
             v=abs(math.sin(a*6.5+2*n1));c=mix(pal,mid,smooth(.25,.72,t));c=mix(c,deep,smooth(.7,1,t)*(.6+.4*n2));c=mix(pal,c,min(1,.35+v*1.6) if t<.85 else 1);C.append(c)
     F=[(i*sg+j,(i+1)*sg+j,(i+1)*sg+(j+1)%sg,i*sg+(j+1)%sg) for i in range(rs) for j in range(sg)]
@@ -308,11 +308,11 @@ def onion():
 def bacon(name='bacon',seed=1):
     m=mat_img('bacon',tex_bacon(),.3,.1,.45,.5);A=[]
     for s,(oy,rot,sx) in enumerate(((-.5,.14,.05),(.02,-.1,-.06),(.52,.09,.04))):
-        nx,ny=90,14;Lx,W=2.72,.46;V=[];U=[]
+        nx,ny=90,14;bd=math.sqrt(1.05-oy*oy);Lx,W=2*bd+.34,.46;V=[];U=[]
         for i in range(nx+1):
             for j in range(ny+1):
-                u,v=i/nx,j/ny;x=(u-.5)*Lx;y=(v-.5)*W*(1+.12*math.sin(u*17+s));e=smooth(.93,1.12,abs(x));k=.035+.04*e
-                z=k*math.sin(u*31+s*2+v*1.4)+.03*math.sin(u*57+v*5+s)*(.4+abs(v-.5))-.2*max(0,abs(x)-1.0)*1.1+.035*(abs(v-.5)*2)**2*math.sin(u*22+s)
+                u,v=i/nx,j/ny;x=(u-.5)*Lx;y=(v-.5)*W*(1+.12*math.sin(u*17+s));e=.6*smooth(bd-.1,bd+.12,abs(x));k=.035+.04*e
+                z=k*math.sin(u*31+s*2+v*1.4)+.03*math.sin(u*57+v*5+s)*(.4+abs(v-.5))-1.5*max(0,abs(x)-bd+.05)**1.35+.035*(abs(v-.5)*2)**2*math.sin(u*22+s)
                 V.append((x+sx,y+oy+.05*math.sin(u*7+s*3),z+.05+.012*s));U.append((u*1.0,v))
         F=[(i*(ny+1)+j,(i+1)*(ny+1)+j,(i+1)*(ny+1)+j+1,i*(ny+1)+j+1) for i in range(nx) for j in range(ny)]
         o=mesh('b%d'%s,V,F,U,None,m);mod(o,'SOLIDIFY',thickness=.034,offset=0);o.rotation_euler.z=rot;A.append(o)
@@ -323,14 +323,16 @@ def strands(name,cols,count,R,rad,seed,zr=.1,L=(.35,.8)):
     for q in range(count):
         a=rng.uniform(0,TAU);d=R*math.sqrt(rng.random());x,y=d*math.cos(a),d*math.sin(a);h=rng.uniform(0,TAU);z=rng.uniform(.02,zr);l=rng.uniform(*L);n=9;cs=6;b0=len(V);c0=lin(rng.choice(cols));cv=rng.uniform(-3,3)
         for i in range(n):
-            t=i/(n-1);h2=h+cv*(t-.5);x+=math.cos(h2)*l/n;y+=math.sin(h2)*l/n;zz=z+.03*math.sin(t*5+q)-max(0,math.hypot(x,y)-.97)*.7;w=rad*(.45+.55*math.sin(math.pi*min(1,max(0,.1+.8*t))))
+            t=i/(n-1);h2=h+cv*(t-.5);x+=math.cos(h2)*l/n;y+=math.sin(h2)*l/n;d=math.hypot(x,y)
+            if d>.86:k=(.86+.13*math.tanh((d-.86)/.13))/d;x*=k;y*=k;d*=k
+            zz=z*(1-.45*smooth(.8,1,d))+.022*math.sin(t*5+q)-.05*smooth(.9,1,d);w=rad*(.62+.38*math.sin(math.pi*min(1,max(0,.08+.84*t))))
             for k in range(cs):
                 b=TAU*k/cs;V.append((x-math.sin(h2)*w*1.5*math.cos(b),y+math.cos(h2)*w*1.5*math.cos(b),zz+w*.7*math.sin(b)));C.append(mix(c0,(1,.75,.4),.12*(1+math.sin(b))))
         for i in range(n-1):
             for k in range(cs):F.append((b0+i*cs+k,b0+(i+1)*cs+k,b0+(i+1)*cs+(k+1)%cs,b0+i*cs+(k+1)%cs))
         F.append(tuple(b0+k for k in range(cs)));F.append(tuple(b0+(n-1)*cs+k for k in reversed(range(cs))))
     return mesh(name,V,F,None,C,m)
-def caramel():return strands('cebola_car',['#B5651F','#D98A35','#8A4312','#C97A28','#E7A850'],130,.86,.036,7,.13,(.3,.62))
+def caramel():return strands('cebola_car',['#A85A1A','#C67A2A','#8A4412','#B96C22','#D8923C'],180,.84,.043,7,.12,(.34,.66))
 def sauce(name,col,seed,R=.93,T=.075,drip=.16,rough=.2,wid=1):
     rng=random.Random(seed);D=[(rng.uniform(0,TAU),rng.uniform(.5,1),wid*rng.uniform(.07,.13)) for _ in range(9)]
     pr=resample(catmull([(0,T*.8,1),(R*.5,T*.85,1),(R*.85,T,1),(R*.97,T*.8,1),(R*1.0,T*.4,1),(R*.95,.0,1),(R*.7,0,1),(0,0,1)],6),34)

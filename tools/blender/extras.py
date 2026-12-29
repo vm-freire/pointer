@@ -1,5 +1,6 @@
 """Casquinha, milkshake, caneca, chopeira e moto."""
 from food import *
+from mathutils.bvhtree import BVHTree
 def sweep(name,path,rad,cs,shape=None,col=None,mat=None,cap=True):
     """Tubo ao longo de pontos. rad(t), shape(b,t)->fator, col(b,t)->cor linear."""
     n=len(path);V=[];C=[];F=[];P=[Vector(p) for p in path];up=Vector((0,0,1));pu=None
@@ -16,15 +17,35 @@ def sweep(name,path,rad,cs,shape=None,col=None,mat=None,cap=True):
     if cap:F.append(tuple(range(cs)));F.append(tuple((n-1)*cs+k for k in range(cs))[::-1])
     return mesh(name,V,F,None,C or None,mat)
 def swirl(name,R,H,turns,tube,cols,mat,z0=0,lobes=7,step=44):
-    n=int(turns*step);pts=[]
+    """A primeira volta é um anel fechado, apoiado na boca do recipiente; só depois ele sobe."""
+    n=int(turns*step);pts=[];sob=lambda t:max(0,(t*turns-1.02)/(turns-1.02))
     for i in range(n+1):
-        t=i/n;a=TAU*turns*t;r=R*(1-t)**.82;pts.append((r*math.cos(a),r*math.sin(a),z0+H*(t**.92)))
+        t=i/n;a=TAU*turns*t;q=sob(t);r=R*(1-q)**.82;pts.append((r*math.cos(a),r*math.sin(a),z0+H*(q**.95)))
     a0,a1=[lin(c) for c in cols]
-    rad=lambda t:tube*(1-.86*t**1.15)*min(1,.25+t*18)
-    o=sweep(name,pts,rad,28,lambda b,t:1+.085*math.cos(b*lobes+t*30),lambda b,t:mix(a0,a1,smooth(-.12,.12,math.sin(b+.5+t*4))),mat)
+    rad=lambda t:tube*(1-.92*sob(t)**1.15)*min(1,.86+t*6)
+    o=sweep(name,pts,rad,28,lambda b,t:1+(.03+.05*smooth(0,.25,sob(t)))*math.cos(b*lobes+t*30),lambda b,t:mix(a0,a1,smooth(-.12,.12,math.sin(b+.5+t*4))),mat)
     core=[(R*.75*(1-t)**.9,0,0) for t in (0,)]
     pr=[(0,z0+H*.86,1)]+[(R*1.02*(1-t)**.8,z0+H*t,1) for t in (.8,.6,.4,.2,.05)]+[(R*.9,z0-tube*.5,1),(0,z0-tube*.5,1)]
     c=disc(name+'_n',pr,40,None,mat,lambda *k:a0);return join(name,[o,c])
+def sobre(ob):
+    """Altura da superfície de ob em (x,y): serve para assentar calda e granulado."""
+    m=ob.data;b=BVHTree.FromPolygons([v.co.copy() for v in m.vertices],[tuple(p.vertices) for p in m.polygons])
+    def z(x,y):
+        h=b.ray_cast(Vector((x,y,9)),Vector((0,0,-1)))[0];return h.z if h else None
+    return z
+def calda(ob,R,cor,seed=12,T=.045):
+    """Calda que escorre seguindo o creme."""
+    alt=sobre(ob);rng=random.Random(seed);G=[(i/7*TAU+rng.uniform(-.25,.25),rng.uniform(.35,1),rng.uniform(.10,.17)) for i in range(7)];rs,sg=34,140;H=[];P=[]
+    for i in range(rs+1):
+        t=i/rs;l=[]
+        for j in range(sg):
+            a=TAU*j/sg;g=sum(c*math.exp(-(((a-d+math.pi)%TAU-math.pi)/w)**2) for d,c,w in G);r=(R*(.74+.05*math.sin(a*3+1))+R*.42*min(1,g))*t;x,y=r*math.cos(a),r*math.sin(a);l.append(alt(x,y) or 0);P.append((x,y,t))
+        H.append(l)
+    for _ in range(5):H=[[(H[i][j]*2+H[max(0,i-1)][j]+H[min(rs,i+1)][j]+H[i][j-1]+H[i][(j+1)%sg])/6 for j in range(sg)] for i in range(rs+1)]
+    bi=int(rs*.36);bz=sum(H[bi])/sg-.02
+    V=[(x,y,bz+T if t<.36 else max(H[k//sg][k%sg],(alt(x,y) or 0))+T*math.sqrt(max(0,1-t**5))-.02*(t>.99)) for k,(x,y,t) in enumerate(P)]
+    F=[(i*sg+j,(i+1)*sg+j,(i+1)*sg+(j+1)%sg,i*sg+(j+1)%sg) for i in range(rs) for j in range(sg)]
+    return mesh('calda',V,F,None,None,mat_col('calda',.12,.35,.5,color=lin(cor)))
 def cone():
     H,R=2.35,.62;rs,sg=78,176;V=[];C=[];F=[];lo,hi,dk=lin('#C98638'),lin('#EDBB6C'),lin('#8F5218')
     for i in range(rs+1):
@@ -45,7 +66,7 @@ def cone():
     for i in range(8):
         for j in range(sg):F.append((i*(sg+1)+j,i*(sg+1)+j+1,(i+1)*(sg+1)+j+1,(i+1)*(sg+1)+j))
     l=mesh('luva',V,F,U,None,mat_img('luva',os.path.join(OUT,'t_casquinha.png'),.6))
-    s=swirl('sorvete',.44,1.42,3.6,.34,('#FFF4E2','#EE8FA0'),mat_col('sorvete',.38,.35,.15,(1,.6,.5)),.14,6);return [corpo,l,s]
+    s=swirl('sorvete',.415,1.42,4.3,.35,('#FFF4E2','#EE8FA0'),mat_col('sorvete',.38,.35,.15,(1,.6,.5)),.17,6);return [corpo,l,s]
 def lathe(name,prof,sg,mat,colfn=None):return disc(name,[(r,z,1) for r,z in prof],sg,None,mat,colfn)
 def glass_mat(name='vidro',rough=.02,col=(1,1,1)):
     m=N(name);return m.set(color=col,rough=rough,trans=1,ior=1.47)
@@ -59,10 +80,10 @@ def shake():
         k=max(k,smooth(.74,.84,z+.05*math.sin(an*5)));return mix(mix(a,b,n),c,k*.95)
     pr=resample([(0,.9,1),(.4,.9,1),(.675,.88,1),(.645,.5,1),(.565,-.4,1),(.465,-1.2,1),(.39,-1.29,1),(0,-1.3,1)],64)
     bd=disc('shake',pr,120,None,mat_col('shake',.35,.3,.1),cf)
-    wh=swirl('chantilly',.46,1.0,2.7,.33,('#FFF8EA','#FFF1DC'),mat_col('chantilly',.45,.35,.05),1.02,8)
-    ca=sauce('calda','#3A1408',12,.47,.13,.5,.12);ca.location.z=1.62;applyall(ca)
+    wh=swirl('chantilly',.385,.92,3.35,.36,('#FFF8EA','#FFF1DC'),mat_col('chantilly',.45,.35,.05),1.1,8)
+    alt=sobre(wh);ca=calda(wh,.57,'#3A1408')
     def pl(r):
-        a=r.uniform(0,TAU);t=r.uniform(.12,.72);d=.46*(1-t)**.82+.33*(1-.86*t**1.15)*.98;return (d*math.cos(a),d*math.sin(a),1.02+t**.92)
+        a=r.uniform(0,TAU);d=r.uniform(.4,.69);x,y=d*math.cos(a),d*math.sin(a);return (x,y,(alt(x,y) or 1.2)+.008)
     cr=crumbs('granulado',46,pl,6,('#8A4A1C','#B9702A','#5C2C10','#D9A05A'),(.025,.055))
     o,cc=lin('#E8681A'),lin('#F8E7C4');st=sweep('canudo',[(.16+.30*t,-.1-.05*t,-.6+3.2*t) for t in [i/150 for i in range(151)]],lambda t:.062,20,None,lambda b,t:mix(o,cc,1 if ((t*9+b/TAU)%1)>.5 else 0),mat_col('canudo',.35))
     return [bd,wh,ca,cr,st,gl]

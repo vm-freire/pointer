@@ -25,7 +25,7 @@ def out(name):
 if which=='comida':
     a,g=bun_top();bake(a,1024,512);g.parent=a
     for o,z,n in ((bun_bottom(),1024,512),(patty(),1024,1024),(chicken(),1024,1024)):bake(o,z,n)
-    cheese('cheddar','#F59A17',1);cheese('prato','#F7CF63',4);lettuce();tomato();pickles();onion();bacon();caramel();sauce('maionese','#FBF0D8',3);sauce('molho','#EFA878',9);sauce('barbecue','#4A150A',14,.95,.06,.26,.12)
+    cheese('cheddar','#F59A17',1);cheese('prato','#F7CF63',4);lettuce();tomato();pickles();onion();bacon();caramel();sauce('maionese','#FBF0D8',3,.9,.07,.05);sauce('molho','#EFA878',9);sauce('barbecue','#4A150A',14,.95,.06,.26,.12)
     for i in range(3):fry(i+1,(.95,.8,1.05)[i]).name='batata%d'%i
     def pl(r):
         a=r.uniform(0,TAU);d=r.uniform(1.12,1.7);return (d*math.cos(a),d*math.sin(a),.235)
