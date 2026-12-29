@@ -1,0 +1,12 @@
+{
+  "alt": {"pao_base":0.26,"maionese":0.045,"carne":0.255,"frango":0.255,"cheddar":0.06,"prato":0.06,"bacon":0.1,"alface":0.1,"tomate":0.15,"cebola":0.11,"picles":0.07,"molho":0.05,"cebola_car":0.1,"barbecue":0.045},
+  "lanches": [
+    {"id":"tradicional","camadas":["pao_base","maionese","carne","cheddar","pao_cima"]},
+    {"id":"classico","camadas":["pao_base","maionese","carne","prato","tomate","cebola","picles","alface","molho","pao_cima"]},
+    {"id":"bacon","camadas":["pao_base","maionese","cebola_car","carne","cheddar","bacon","pao_cima"]},
+    {"id":"saladbacon","camadas":["pao_base","maionese","cebola_car","carne","cheddar","bacon","tomate","cebola","picles","alface","molho","pao_cima"]},
+    {"id":"double","camadas":["pao_base","maionese","carne","prato","bacon","carne2","prato2","bacon2","barbecue","pao_cima"]},
+    {"id":"chicken","camadas":["pao_base","maionese","frango","tomate","alface","molho","pao_cima"]},
+    {"id":"piscina","camadas":["pao_base","maionese","carne","cheddar","pao_cima"]}
+  ]
+}

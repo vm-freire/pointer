@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.claude
+*.blend1
+tools/blender/out
+# notas internas, fora do repositório público
+BRIEFING.md
+tools/shots
+__pycache__

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pointer | Hamburgueria e Choperia em Rosário do Ivaí</title>
+<meta name="description" content="Hambúrguer de 170 g na chapa, chopp gelado, sorvete e entrega em Rosário do Ivaí. Escolhe o teu e pede pelo WhatsApp.">
+<meta name="theme-color" content="#E8681A">
+<meta property="og:title" content="Pointer | Hamburgueria e Choperia">
+<meta property="og:description" content="Hambúrguer de 170 g na chapa, chopp gelado e entrega em Rosário do Ivaí.">
+<meta property="og:image" content="/media/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="carregando">
+<a class="pular" href="#lanches">Pular para os lanches</a>
+<div id="carga" aria-hidden="true"><div class="carga-letras"></div><div class="carga-fio"><i></i></div></div>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Pointer, voltar ao início"></a>
+  <nav aria-label="Principal"><a href="#lanches">Lanches</a><a href="#chopp">Chopp</a><a href="#sorvete">Sorvete</a><a href="#entrega">Entrega</a><a href="#chegar">Onde fica</a></nav>
+  <a class="botao bt-zap" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
+</header>
+
+<main>
+<section id="inicio" class="cena" data-cena="inicio">
+  <div class="palco">
+    <h1 class="letreiro z-atras" data-letras="pointer"><span class="so-leitor">Pointer, hamburgueria e choperia</span></h1>
+    <div class="vaga3d"></div>
+    <div class="ui inicio-ui">
+      <p class="chamada">Hambúrguer de 170 g na chapa, chopp gelado e entrega em Rosário do Ivaí.</p>
+      <a class="botao grande" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
+      <p class="selo selo-nota"><b>4,7</b><span>no Google</span></p>
+      <p class="selo selo-peso"><b>170 g</b><span>cada carne</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="promessa" class="promessa">
+  <div class="onda onda-cima" data-onda="#E8681A"></div>
+  <p class="frase" data-frase>Não vamos te vender algo que não comeríamos.</p>
+</section>
+
+<section class="cresce" data-video="chapa">
+  <div class="cresce-palco">
+    <div class="cartao"><video muted playsinline loop preload="none" poster="/media/chapa.webp" aria-label="Hambúrguer na chapa com brasa e vapor"></video></div>
+    <p class="cresce-txt"><span>170 g</span> <span>na chapa.</span></p>
+  </div>
+</section>
+
+<section id="lanches" class="cena lanches" data-cena="lanches">
+  <div class="palco">
+    <div class="fundos" aria-hidden="true"></div>
+    <div class="nomes z-atras" aria-hidden="true"></div>
+    <div class="vaga3d"></div>
+    <div class="ui lanches-ui">
+      <div class="fichas"></div>
+      <svg class="fios" aria-hidden="true"></svg>
+      <ol class="pilha" aria-hidden="true"></ol>
+      <nav class="seletor" aria-label="Escolher lanche"></nav>
+    </div>
+  </div>
+</section>
+
+<section id="escolhe" class="escolhe">
+  <div class="onda onda-cima" data-onda="#E8681A"></div>
+  <h2>Qual é o teu?</h2>
+  <div class="roda" role="group" aria-label="Lanches, arraste para girar"><svg class="roda-arco" viewBox="0 0 1200 420" aria-hidden="true"><path id="arco" d="M-200 520 A 1100 1100 0 0 1 1400 520" fill="none"/><text><textPath href="#arco" startOffset="0"></textPath></text></svg><div class="roda-itens"></div></div>
+  <div class="roda-info" aria-live="polite"><button class="seta" data-dir="-1" aria-label="Lanche anterior">‹</button><div><h3></h3><p></p></div><button class="seta" data-dir="1" aria-label="Próximo lanche">›</button></div>
+  <a class="botao grande" id="roda-zap"><span></span></a>
+</section>
+
+<section class="cresce cresce-b" data-video="cheddar">
+  <div class="cresce-palco">
+    <div class="cartao"><video muted playsinline loop preload="none" poster="/media/cheddar.webp" aria-label="Cheddar derretido caindo sobre o hambúrguer"></video></div>
+    <p class="cresce-txt"><span>Cheddar</span> <span>sem miséria.</span></p>
+  </div>
+</section>
+
+<section id="chopp" class="chopp">
+  <div class="palco">
+    <h2 class="letreiro chopp-letra" data-letras="chopp"><span class="so-leitor">Chopp</span></h2>
+    <canvas class="chopp-tela" width="880" height="1100" role="img" aria-label="Caneca congelada enchendo na chopeira até o colarinho transbordar"></canvas>
+    <div class="ui chopp-ui"><p data-passo="0">Caneca saindo do gelo.</p><p data-passo="1">Torneira aberta, copo girando.</p><p data-passo="2">Colarinho do jeito certo.</p><small>Aprecie com moderação. Só para maiores de 18.</small></div>
+    <div class="espuma" data-onda="#FFF6E4" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="sorvete" class="cena sorvete" data-cena="sorvete">
+  <div class="palco">
+    <div class="vaga3d"></div>
+    <div class="ui sorvete-ui">
+      <div class="doce doce-a"><h2>Casquinha</h2><p>Sorvete italiano, puxado na hora.</p></div>
+      <div class="doce doce-b"><h2>Milkshake</h2><p>Nutella, Ovomaltine ou pistache.</p></div>
+      <div class="balcao" aria-hidden="true"></div>
+      <div class="doce doce-c"><h2>Fecha a conta doce.</h2><a class="botao" data-zap="Oi! Quero pedir uma sobremesa."><span>Pedir a sobremesa</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="porcoes" aria-label="Porções"><h2 class="so-leitor">Porções</h2><div class="fita"><div class="fita-t"></div></div></section>
+
+<section id="entrega" class="cena entrega" data-cena="entrega">
+  <svg class="rua" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="entrega-pista">
+    <h2 class="passo p1"><span>Saiu da chapa.</span></h2>
+    <figure class="foto f1"><img src="/media/cena-chapa.webp" alt="Hambúrguer na chapa com brasa" loading="lazy"></figure>
+    <figure class="foto f2"><img src="/media/cena-double.webp" alt="Lanche Double montado" loading="lazy"></figure>
+    <h2 class="passo p2"><span>Pegou a rua.</span></h2>
+    <figure class="foto f3"><img src="/media/cena-piscina.webp" alt="Piscina de Cheddar com batata" loading="lazy"></figure>
+    <h2 class="passo p3"><span>Chegou em casa.</span></h2>
+    <div class="entrega-fim"><p>Entrega em Rosário do Ivaí, de quarta a domingo.</p><a class="botao grande" data-zap="Oi! Quero pedir para entrega."><span>Pedir para entrega</span></a></div>
+  </div>
+  <div class="moto-caixa"><div class="palco palco-moto"><div class="vaga3d"></div></div></div>
+</section>
+
+<section id="insta" class="insta">
+  <div class="onda onda-cima" data-onda="#1C1714"></div>
+  <div class="insta-topo"><h2>Direto do Insta</h2><a class="botao" data-insta><span>Seguir a Pointer</span></a></div>
+  <div class="reels" tabindex="0" aria-label="Vídeos da Pointer"></div>
+  <div class="mural"><div class="mural-p"><div class="mural-t"></div><p class="mural-n" aria-hidden="true"><b>01</b> / <span></span></p></div></div>
+</section>
+
+<section id="chegar" class="chegar">
+  <div class="onda onda-cima" data-onda="#F3A629"></div>
+  <div class="mapa"><iframe title="Mapa: Pointer, Rua Mato Grosso, 112" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="alfinete" aria-hidden="true"></div><button class="mapa-solta">Mexer no mapa</button></div>
+  <div class="placa"><h2>Rua Mato Grosso, 112</h2><p>Centro, Rosário do Ivaí, PR</p><p class="aberto"></p><dl class="horas"></dl><div class="placa-b"><a class="botao" data-rota><span>Traçar rota</span></a><a class="botao vazado" data-zap="Oi! Queria tirar uma dúvida."><span>(43) 99655-0272</span></a></div></div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-chuva" aria-hidden="true"></div>
+  <div class="letreiro" data-letras="pointer" aria-hidden="true"></div>
+  <div class="rodape-l"><p>© <span id="ano"></span> Hamburgueria e Choperia Pointer. Todos os direitos reservados.</p><p>Aprecie com moderação. Venda de bebida alcoólica proibida para menores de 18 anos.</p><p>Site feito por <b>Vitor Freire</b></p></div>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
