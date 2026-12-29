@@ -103,13 +103,14 @@ if (!calmo) gsap.set('.passo span', { opacity: 0 });
   const mv = (e) => { const b = r.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; if (Math.hypot(x - ux, y - uy) > (toque ? 60 : 95) && c.childElementCount < 22) { ux = x; uy = y; solta(x, y); } }; if (!calmo) { r.addEventListener('pointermove', mv, { passive: true }); r.addEventListener('pointerdown', mv, { passive: true }); ScrollTrigger.create({ trigger: r, start: 'top 55%', onEnter: () => { for (let i = 0; i < 7; i++) gsap.delayedCall(i * .09, () => solta(innerWidth * (.1 + .13 * i), r.offsetHeight * gsap.utils.random(.2, .55))); } }); const l = $('.letreiro', r); gsap.set(letras(l), { yPercent: 130, opacity: 0 }); ScrollTrigger.create({ trigger: l, start: 'top 82%', onEnter: () => cair(l, { passo: .05 }) }); } }
 
 /* ---- partida ---- */
+window.__pointer = 1; // avisa a página que o código chegou (ver o vigia no index.html)
 (async () => {
   const ps = letras($('.carga-letras')), fio = $('.carga-fio i'); if (!calmo) gsap.to(ps, { strokeDashoffset: 0, duration: .9, stagger: .05, ease: 'power2.inOut' }); const H1 = $('#inicio .letreiro'); gsap.set(letras(H1), { opacity: 0 }); gsap.set('.selo', { scale: 0 }); let M;
   const anda = (p) => gsap.to(fio, { scaleX: p, duration: .25, overwrite: true }); aoAndar((p) => anda(p * .78)); const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
   try {
     await ligar(); const tres = (n, arq, kb) => carregar(n, () => baixar(`/models/${arq}.glb`, kb)), resto = Promise.all([caneca.essencial(), document.fonts?.ready]);
     const doces = tres('doces', 'doces', 306).catch(console.error), moto = tres('moto', 'moto', 154).catch(console.error); M = await tres('comida', leve ? 'comida-m' : 'comida', leve ? 765 : 1516);
-    await cenaInicio(M); cenaL = await cenaLanches(M, ui); const [D, Mt] = await Promise.all([doces, moto]); if (D) cenaSorvete(D); if (Mt) cenaMoto(Mt, rota); await Promise.race([resto, espera(9000)]); let nq = 0; const nc = Object.keys(motor.cenas).length; traz($('.cresce video')); await aquecer(() => anda(.78 + .1 * ++nq / nc));
+    await cenaInicio(M); cenaL = await cenaLanches(M, ui); const entram = Promise.all([doces.then((D) => D && cenaSorvete(D)), moto.then((Mt) => Mt && cenaMoto(Mt, rota))]); await Promise.race([entram, espera(12000)]); await Promise.race([resto, espera(9000)]); let nq = 0; const nc = Object.keys(motor.cenas).length; traz($('.cresce video')); await aquecer(() => anda(.78 + .1 * ++nq / nc));
     // letras e selos da abertura também são desenhados aqui, para não estrearem junto com o primeiro scroll
     gsap.set(letras(H1), { opacity: 1 }); gsap.set('.selo', { scale: 1 }); await ensaio($('main'), $('#carga'), (q) => anda(.88 + .1 * q)); gsap.set(letras(H1), { opacity: 0 }); gsap.set('.selo', { scale: 0 }); quadro(performance.now() / 1000);
   } catch (e) { console.error(e); document.body.classList.add('sem3d'); $$('a[href="#lanches"]').forEach((a) => (a.hash = '#escolhe')); rota.medir(); rota.pintar(rota.em(1e9)); }

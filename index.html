@@ -18,6 +18,15 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Hamburgueria e Choperia Pointer","url":"https://pointer-orcin.vercel.app/","image":"https://pointer-orcin.vercel.app/media/og.jpg","telephone":"+55 43 99655-0272","servesCuisine":["Hambúrguer","Chopp","Sorvete"],"address":{"@type":"PostalAddress","streetAddress":"Rua Mato Grosso, 112","addressLocality":"Rosário do Ivaí","addressRegion":"PR","postalCode":"86850-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-24.2556663,"longitude":-51.2505983},"sameAs":["https://www.instagram.com/hamburgueriachoperiapointer/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday"],"opens":"08:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"15:00","closes":"22:00"}]}
 </script>
+<script>
+(function () {
+  var ja = false, solta = function () { if (ja || !document.body || !document.body.classList.contains('carregando')) return; ja = true; var c = document.getElementById('carga'); document.body.classList.remove('carregando'); document.body.classList.add('sem3d'); if (c) c.style.display = 'none'; };
+  var falhou = function () { if (window.__pointer) return; var k = 'pointer-de-novo'; try { if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, 1); return setTimeout(function () { location.reload(); }, 1200); } } catch (e) {} solta(); };
+  addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'SCRIPT') falhou(); }, true);
+  setTimeout(falhou, 20000); setTimeout(solta, 45000);
+  addEventListener('load', function () { setTimeout(function () { try { if (window.__pointer) sessionStorage.removeItem('pointer-de-novo'); } catch (e) {} }, 3000); });
+})();
+</script>
 </head>
 <body class="carregando">
 <a class="pular" href="#lanches">Pular para os lanches</a>
@@ -26,7 +35,7 @@
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Pointer, voltar ao início"></a>
   <nav aria-label="Principal"><a href="#lanches">Lanches</a><a href="#chopp">Chopp</a><a href="#sorvete">Sorvete</a><a href="#porcoes">Porções</a><a href="#entrega">Entrega</a><a href="#chegar">Onde fica</a></nav>
-  <a class="botao bt-zap" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
+  <a class="botao bt-zap" href="https://wa.me/5543996550272" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
 </header>
 
 <main>
@@ -36,7 +45,7 @@
     <div class="vaga3d"></div>
     <div class="ui inicio-ui">
       <p class="chamada">Hambúrguer de 170 g na chapa, porções, chopp gelado e entrega em Rosário do Ivaí.</p>
-      <a class="botao grande" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
+      <a class="botao grande" href="https://wa.me/5543996550272" data-zap="Oi! Quero fazer um pedido."><span>Pedir no WhatsApp</span></a>
       <p class="selo selo-nota"><b>4,7</b><span>no Google</span></p>
       <p class="selo selo-peso"><b>170 g</b><span>cada carne</span></p>
     </div>
@@ -100,13 +109,13 @@
       <div class="doce doce-a"><h2>Casquinha</h2><p>Sorvete italiano, puxado na hora.</p></div>
       <div class="doce doce-b"><h2>Milkshake</h2><p>Nutella, Ovomaltine ou pistache.</p></div>
       <div class="balcao" aria-hidden="true"></div>
-      <div class="doce doce-c"><h2>Fecha a conta doce.</h2><a class="botao" data-zap="Oi! Quero pedir uma sobremesa."><span>Pedir a sobremesa</span></a></div>
+      <div class="doce doce-c"><h2>Fecha a conta doce.</h2><a class="botao" href="https://wa.me/5543996550272" data-zap="Oi! Quero pedir uma sobremesa."><span>Pedir a sobremesa</span></a></div>
     </div>
   </div>
 </section>
 
 <section id="porcoes" class="porcoes">
-  <div class="porcoes-t"><h2>E tem porção.</h2><div><p>Pra dividir na mesa, com o chopp do lado.</p><a class="botao" data-zap="Oi! Quais porções vocês têm hoje?"><span>Perguntar as porções</span></a></div></div>
+  <div class="porcoes-t"><h2>E tem porção.</h2><div><p>Pra dividir na mesa, com o chopp do lado.</p><a class="botao" href="https://wa.me/5543996550272" data-zap="Oi! Quais porções vocês têm hoje?"><span>Perguntar as porções</span></a></div></div>
   <div class="fita" aria-hidden="true"><div class="fita-t"></div></div>
 </section>
 
@@ -119,7 +128,7 @@
     <h2 class="passo p2"><span>Pegou a rua.</span></h2>
     <figure class="foto f3"><img src="/media/cena-piscina.webp" alt="Piscina de Cheddar com batata" loading="lazy"></figure>
     <h2 class="passo p3"><span>Chegou em casa.</span></h2>
-    <div class="entrega-fim"><p>Entrega em Rosário do Ivaí, de quarta a domingo.</p><a class="botao grande" data-zap="Oi! Quero pedir para entrega."><span>Pedir para entrega</span></a></div>
+    <div class="entrega-fim"><p>Entrega em Rosário do Ivaí, de quarta a domingo.</p><a class="botao grande" href="https://wa.me/5543996550272" data-zap="Oi! Quero pedir para entrega."><span>Pedir para entrega</span></a></div>
   </div>
   <div class="moto-caixa"><div class="palco palco-moto"><div class="vaga3d"></div></div></div>
 </section>
@@ -134,7 +143,7 @@
 <section id="chegar" class="chegar">
   <div class="onda onda-cima" data-onda="#F3A629"></div>
   <div class="mapa"><iframe title="Mapa: Pointer, Rua Mato Grosso, 112" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="alfinete" aria-hidden="true"></div><button class="mapa-solta">Mexer no mapa</button></div>
-  <div class="placa"><h2>Rua Mato Grosso, 112</h2><p>Centro, Rosário do Ivaí, PR</p><p class="aberto"></p><dl class="horas"></dl><div class="placa-b"><a class="botao" data-rota><span>Traçar rota</span></a><a class="botao vazado" data-zap="Oi! Queria tirar uma dúvida."><span>(43) 99655-0272</span></a></div></div>
+  <div class="placa"><h2>Rua Mato Grosso, 112</h2><p>Centro, Rosário do Ivaí, PR</p><p class="aberto"></p><dl class="horas"></dl><div class="placa-b"><a class="botao" data-rota><span>Traçar rota</span></a><a class="botao vazado" href="https://wa.me/5543996550272" data-zap="Oi! Queria tirar uma dúvida."><span>(43) 99655-0272</span></a></div></div>
 </section>
 </main>
 

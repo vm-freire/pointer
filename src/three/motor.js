@@ -64,7 +64,7 @@ export function registrar(nome, cena) { const sec = document.querySelector(`[dat
 export async function aquecer(passo) {
   const r = motor.r, cs = Object.values(motor.cenas); for (const c of cs) {
     const g = []; c.g.traverse((o) => { g.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); const cam = c.orto ? motor.camO : motor.cam;
-    try { await r.compileAsync(motor.s, cam); r.shadowMap.needsUpdate = true; r.setViewport(0, 0, 24, 24); r.render(motor.s, cam); } finally { for (const [o, v, f] of g) { o.visible = v; o.frustumCulled = f; } c.g.visible = false; } passo?.(); await new Promise((ok) => setTimeout(ok));
+    try { await Promise.race([r.compileAsync(motor.s, cam), new Promise((ok) => setTimeout(ok, 2500))]); r.shadowMap.needsUpdate = true; r.setViewport(0, 0, 24, 24); r.render(motor.s, cam); } finally { for (const [o, v, f] of g) { o.visible = v; o.frustumCulled = f; } c.g.visible = false; } passo?.(); await new Promise((ok) => setTimeout(ok));
   } r.setViewport(0, 0, motor.w, motor.h); motor.ativa = null; motor.quente = true;
 }
 

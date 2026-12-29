@@ -5,8 +5,15 @@ let total = 0, feito = 0, avisa = () => {}; export const aoAndar = (f) => (avisa
 const soma = (n) => { feito += n; avisa(Math.min(1, feito / total)); };
 // baixa um arquivo contando os bytes; kb é o peso esperado, para a barrinha não pular
 export async function baixar(url, kb = 0) {
-  total += kb; let conta = 0; const r = await fetch(url); if (!r.ok) throw new Error(`${url} ${r.status}`); if (!kb || !r.body) { const b = await r.blob(); soma(kb); return b; }
-  const l = r.body.getReader(), p = []; for (;;) { const { done, value } = await l.read(); if (done) break; p.push(value); const n = Math.min(kb - conta, value.length / 1024); conta += n; soma(n); } soma(kb - conta); return new Blob(p, { type: r.headers.get('content-type') || '' });
+  total += kb; let conta = 0; const avanca = (n) => { n = Math.min(kb - conta, n); if (n > 0) { conta += n; soma(n); } };
+  for (let vez = 0; ; vez++) {
+    const c = new AbortController(); let t; const vivo = () => { clearTimeout(t); t = setTimeout(() => c.abort(), 9000); }; // 9 s sem chegar nada = conexão morta
+    try {
+      vivo(); const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(`${url} ${r.status}`); let b;
+      if (!kb || !r.body) b = await r.blob(); else { const l = r.body.getReader(), p = []; for (;;) { const { done, value } = await l.read(); if (done) break; vivo(); p.push(value); avanca(value.length / 1024); } b = new Blob(p, { type: r.headers.get('content-type') || '' }); }
+      clearTimeout(t); avanca(kb); return b;
+    } catch (e) { clearTimeout(t); if (vez) throw e; }
+  }
 }
 export const fila = async (itens, junto, faz) => { const q = [...itens]; await Promise.all(Array.from({ length: junto }, async () => { while (q.length) await faz(q.shift()).catch?.(() => {}); })); };
 
