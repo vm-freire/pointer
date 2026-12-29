@@ -9,6 +9,9 @@ export const toque = matchMedia('(pointer: coarse)').matches;
 export const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const fraco = !!mem && (mem <= 3 || nuc <= 4);
 
+// a página está parada? o que é pesado espera por isso, para não disputar com o dedo
+let mexeu = -1e9; addEventListener('scroll', () => (mexeu = performance.now()), { passive: true }); export const parado = (ms = 300) => performance.now() - mexeu > ms;
+
 export const motor = { ok: false, w: 1, h: 1, cenas: {}, ativa: null, dpr: 1 };
 const AJUSTE = { // o que o real-time precisa para ficar com cara de comida
   pao: { roughness: .4, envMapIntensity: 1.15, tinta: '#FFE6C4' }, carne: { roughness: .5, envMapIntensity: 1.25 }, frango: { roughness: .55, envMapIntensity: 1 },
@@ -66,15 +69,17 @@ export async function aquecer(passo) {
 }
 
 const MIN = devicePixelRatio >= 2 && !fraco ? 1.25 : 1; // tela fina em modo de economia roda a 30 quadros: baixar mais que isso só borra
-let ant = 0, lento = 0, rapido = 0, nq = 0; const b = { top: 0 };
+let ant = 0, lento = 0, rapido = 0, nq = 0, pede = 0; const b = { top: 0 };
 export function quadro(t) {
   if (!motor.quente) return; const bruto = t - ant, dt = Math.min(.05, bruto || .016); ant = t; const H = innerHeight, y = scrollY; let m = null, mv = H * .02;
   for (const n in motor.cenas) { const c = motor.cenas[n], s = c.topoY - y, q = s > 0 ? s : Math.min(0, s + c.secH - c.palH), v = Math.min(H, q + c.palH) - Math.max(0, q); if (v > mv) { mv = v; m = c; } }
-  if (m !== motor.ativa) { if (motor.ativa) motor.ativa.g.visible = false; motor.ativa = m; if (m) { m.vaga.appendChild(motor.r.domElement); m.g.visible = true; medir(); m.entrar?.(); } }
+  if (m !== motor.ativa) { if (motor.ativa) motor.ativa.g.visible = false; motor.ativa = m; if (m) { m.vaga.appendChild(motor.r.domElement); m.g.visible = true; medir(); if (pede) { nitidez(pede); pede = 0; } m.entrar?.(); } }
   if (!m) return;
   // a nitidez se ajusta sozinha ao aparelho
-  if (bruto > .001 && bruto < .2) { if (bruto > .021) lento++; else if (bruto < .0145) rapido++; if (lento > 24) { if (motor.dpr > MIN) nitidez(Math.max(MIN, motor.dpr - .25)); lento = rapido = 0; } if (rapido > 900) { if (motor.dpr < motor.dprMax && !toque) nitidez(Math.min(motor.dprMax, motor.dpr + .25)); lento = rapido = 0; } }
-  b.top = m.topoY - y; m.quadro(Math.min(1, Math.max(0, -b.top / Math.max(1, m.secH - H))), t, dt, b);
+  if (bruto > .001 && bruto < .2) { if (bruto > .021) lento++; else if (bruto < .0145) rapido++; if (lento > 24) { if (motor.dpr > MIN) pede = Math.max(MIN, motor.dpr - .25); lento = rapido = 0; } if (rapido > 900) { if (motor.dpr < motor.dprMax && !toque) pede = Math.min(motor.dprMax, motor.dpr + .25); lento = rapido = 0; } }
+  if (pede && parado()) { nitidez(pede); pede = 0; }
+  // a altura é a do palco, não a da janela: no celular a janela cresce quando a barra de endereço some, e o lanche pulava
+  b.top = m.topoY - y; m.quadro(Math.min(1, Math.max(0, -b.top / Math.max(1, m.secH - m.palH))), t, dt, b);
   motor.r.shadowMap.needsUpdate = !toque || nq++ % 2 === 0; motor.r.render(motor.s, m.orto ? motor.camO : motor.cam);
 }
 export { THREE };

@@ -1,7 +1,7 @@
 import gsap from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger'; import Lenis from 'lenis';
 import { CASA, LANCHES, NOMES, HORAS, ESPECIAIS, zap } from './data.js';
 import { desenhar, letras, cair, sair, escorre, nuvem, emPe } from './letras.js';
-import { ligar, motor, carregar, quadro, aquecer, mapear, calmo, toque } from './three/motor.js'; import { baixar, sequencia, aoAndar, leve, ensaio } from './carga.js'; const abrindo = () => document.body.classList.contains('carregando'); import { cenaInicio, cenaLanches, cenaSorvete, cenaMoto, rato } from './three/cenas.js'; import { CAMADAS } from './three/lanche.js';
+import { ligar, motor, carregar, quadro, aquecer, mapear, calmo, toque } from './three/motor.js'; import { baixar, sequencia, aoAndar, leve, ensaio, calma } from './carga.js'; const abrindo = () => document.body.classList.contains('carregando'); import { cenaInicio, cenaLanches, cenaSorvete, cenaMoto, rato } from './three/cenas.js'; import { CAMADAS } from './three/lanche.js';
 gsap.registerPlugin(ScrollTrigger); const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], clamp = gsap.utils.clamp;
 ScrollTrigger.config({ ignoreMobileResize: true }); history.scrollRestoration = 'manual';
 
@@ -39,7 +39,7 @@ LANCHES.forEach((l, i) => {
   const e = document.createElement('article'); e.className = 'ficha'; e.innerHTML = `<h3 class="so-leitor">${l.nome}</h3><p>${l.nota}</p><a class="botao" target="_blank" rel="noopener" href="${zap(`Oi! Quero ${l.a ? 'uma' : 'um'} ${l.nome}.`)}"><span>Quero ${l.a ? 'a' : 'o'} ${l.nome}</span></a><p class="so-leitor">Leva ${CAMADAS[l.id].map((c) => NOMES[c]).join(', ')}.</p>`; if (l.fundo === '#17120F' || l.fundo === '#741A0A' || l.fundo === '#BF2410') $('.botao', e).style.cssText = '--fb:#F8E7C4;--ft:#17120F'; fichas.append(e);
   const b = document.createElement('button'); b.innerHTML = `<span>${l.nome}</span>`; b.setAttribute('aria-label', `Ver ${l.nome}`); b.onclick = () => irLanche(i); sel.append(b);
 });
-let cenaL; const irLanche = (i) => { if (!cenaL) return; const t = lp.offsetTop + cenaL.tempoDe(i) * (lp.offsetHeight - innerHeight); lenis.scrollTo(t, { duration: 1.5 }); };
+let cenaL; const irLanche = (i) => { if (!cenaL) return; const t = lp.offsetTop + cenaL.tempoDe(i) * (lp.offsetHeight - $('.palco', lp).offsetHeight); lenis.scrollTo(t, { duration: 1.5 }); };
 const tetoF = gsap.utils.toArray('.fundos i'); let atual = -1, itens = [];
 const ui = {
   trocar(i, cena) { const l = LANCHES[i]; if (atual >= 0 && atual !== i) { const a = nomes.children[atual]; sair(a).then(() => { if (atual !== [...nomes.children].indexOf(a)) a.style.visibility = 'hidden'; }); } atual = i; const n = nomes.children[i]; n.style.visibility = 'visible'; if (calmo) gsap.set(letras(n), { yPercent: 0, opacity: 1, scaleY: 1 }); else cair(n, { de: 90, passo: .032, dur: .8, delay: .06 });
@@ -88,7 +88,7 @@ const rota = { t: [], medir() { const s = $('.entrega'), sv = $('.rua'), w = s.c
 if (!calmo) gsap.set('.passo span', { opacity: 0 });
 
 /* ---- insta ---- */
-{ const R = [['chapa', 'Na chapa'], ['cheddar', 'Cheddar escorrendo'], ['chopp', 'Caneca congelada'], ['doces', 'Casquinha e shake']]; $('.reels').innerHTML = R.map(([v, t]) => `<a class="reel" href="${CASA.insta}" target="_blank" rel="noopener"><video muted playsinline loop preload="none" poster="/media/${v}.webp" data-v="${v}"></video><span>${t}</span></a>`).join(''); $$('.reel video').forEach((v) => vigiar(v, `/media/${v.dataset.v}${v.dataset.v === 'chapa' || v.dataset.v === 'cheddar' ? '-m' : ''}.mp4`));
+{ const R = [['casa', 'Por dentro da Pointer'], ['caneca', 'Caneca congelada'], ['shake', 'Shake de Nutella'], ['brahma', 'Chopp Brahma']]; $('.reels').innerHTML = R.map(([v, t]) => `<figure class="reel reel-${v}"><video muted playsinline loop preload="none" poster="/media/reel-${v}.webp" data-v="${v}" aria-label="${t}"></video><figcaption>${t}</figcaption></figure>`).join(''); $$('.reel video').forEach((v) => { v.muted = true; vigiar(v, `/media/reel-${v.dataset.v}.mp4`); });
   const F = [['cena-salad', 'Salad Bacon', 40, '4/5', '-4vh'], ['cena-chapa', 'Hambúrguer na chapa', 54, '5/4', '10vh'], ['cena-casquinha', 'Casquinha italiana', 36, '4/5', '-9vh'], ['cena-double', 'Double', 44, '4/5', '6vh'], ['cena-piscina', 'Piscina de Cheddar', 58, '5/4', '-6vh'], ['cena-shake', 'Milkshake', 38, '4/5', '8vh'], ['cena-chicken', 'Chicken', 44, '4/5', '-3vh']]; const t = $('.mural-t'); t.innerHTML = F.map(([f, a, w, r, m]) => `<img src="/media/${f}.webp" alt="${a}" loading="lazy" style="--w:min(${w}vh,${w * 1.6}vw);--a:${r};--m:${m}">`).join(''); $('.mural-n span').textContent = String(F.length).padStart(2, '0');
   const n = $('.mural-n b'); gsap.to(t, { x: () => -(t.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.mural', start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true, onUpdate: (s) => (n.textContent = String(Math.min(F.length, 1 + Math.floor(s.progress * F.length))).padStart(2, '0')) } }); }
 
@@ -109,14 +109,16 @@ if (!calmo) gsap.set('.passo span', { opacity: 0 });
   try {
     await ligar(); const tres = (n, arq, kb) => carregar(n, () => baixar(`/models/${arq}.glb`, kb)), resto = Promise.all([caneca.essencial(), document.fonts?.ready]);
     const doces = tres('doces', 'doces', 306).catch(console.error), moto = tres('moto', 'moto', 154).catch(console.error); M = await tres('comida', leve ? 'comida-m' : 'comida', leve ? 765 : 1516);
-    await cenaInicio(M); cenaL = await cenaLanches(M, ui); const [D, Mt] = await Promise.all([doces, moto]); if (D) cenaSorvete(D); if (Mt) cenaMoto(Mt, rota); await Promise.race([resto, espera(9000)]); let nq = 0; const nc = Object.keys(motor.cenas).length; await aquecer(() => anda(.78 + .1 * ++nq / nc)); await ensaio($('main'), $('#carga'), (q) => anda(.88 + .1 * q)); quadro(performance.now() / 1000);
+    await cenaInicio(M); cenaL = await cenaLanches(M, ui); const [D, Mt] = await Promise.all([doces, moto]); if (D) cenaSorvete(D); if (Mt) cenaMoto(Mt, rota); await Promise.race([resto, espera(9000)]); let nq = 0; const nc = Object.keys(motor.cenas).length; traz($('.cresce video')); await aquecer(() => anda(.78 + .1 * ++nq / nc));
+    // letras e selos da abertura também são desenhados aqui, para não estrearem junto com o primeiro scroll
+    gsap.set(letras(H1), { opacity: 1 }); gsap.set('.selo', { scale: 1 }); await ensaio($('main'), $('#carga'), (q) => anda(.88 + .1 * q)); gsap.set(letras(H1), { opacity: 0 }); gsap.set('.selo', { scale: 0 }); quadro(performance.now() / 1000);
   } catch (e) { console.error(e); document.body.classList.add('sem3d'); $$('a[href="#lanches"]').forEach((a) => (a.hash = '#escolhe')); rota.medir(); rota.pintar(rota.em(1e9)); }
   gsap.to(fio, { scaleX: 1, duration: .2 }); await gsap.to(ps, { fillOpacity: 1, strokeWidth: 0, duration: .3, stagger: .03 }); document.body.classList.remove('carregando'); lenis.start(); ScrollTrigger.refresh();
   gsap.to('#carga', { yPercent: -100, duration: .75, ease: 'power3.inOut', onComplete: () => $('#carga').remove() }); motor.cenas.inicio?.cair(); cair(H1, { passo: .055, delay: .32, dur: 1 }); gsap.to('.selo', { scale: 1, duration: .8, ease: 'back.out(2.4)', stagger: .12, delay: 1.5 });
   gsap.timeline({ scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom bottom', scrub: .5 } }).to('.selo', { yPercent: -140, rotation: 40, ease: 'none' }, 0).to('.inicio-ui .chamada, .inicio-ui .botao', { opacity: 0, y: -40, duration: .2 }, .05);
   new ResizeObserver(mapear).observe(document.body); ScrollTrigger.addEventListener('refresh', mapear);
   // com a página aberta, o que falta vem por trás, em ordem, antes de a pessoa chegar lá
-  (async () => { await caneca.resto().catch(() => {}); for (const im of $$('img[loading=lazy]')) { im.loading = 'eager'; await im.decode?.().catch(() => {}); } if (!navigator.connection?.saveData) for (const v of $$('.cresce video')) traz(v); })();
+  (async () => { await espera(2600); await caneca.resto().catch(() => {}); for (const im of $$('img[loading=lazy]')) { await calma(); im.loading = 'eager'; await im.decode?.().catch(() => {}); } if (!navigator.connection?.saveData) for (const v of $$('.cresce video')) { await calma(); traz(v); } })();
   if (location.hash && $(location.hash)) lenis.scrollTo(location.hash, { immediate: true });
 })();
 document.addEventListener('touchstart', () => {}, { passive: true });

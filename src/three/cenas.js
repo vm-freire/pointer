@@ -8,11 +8,11 @@ export const rato = { x: 0, y: 0, sx: 0, sy: 0 };
 /* ---------- abertura ---------- */
 export async function cenaInicio(M) {
   const b = montar(M, 'saladbacon'), g = new THREE.Group(), gira = new THREE.Group(); b.g.position.y = -b.a.total / 2; gira.add(b.g); g.add(gira); const po = poeira(fraco ? 24 : 60, { cor: '#FFE2A8', tam: .06, area: [9, 6, 4] }); g.add(po); po.material.uniforms.forca.value = .5;
-  const est = { queda: calmo ? 1 : 0 }, ks = Object.keys(b.c), pousos = ks.map((k, i) => [i * .085 + .5, peso(k)]); let esc = 1, dy = 0;
+  const est = { queda: calmo ? 1 : 0 }, ks = Object.keys(b.c), pousos = ks.map((k, i) => [i * .085 + .5, peso(k)]); let esc = 1, dy = 0, sua = 0;
   const cena = { g, est, medir(w, h) { const r = w / h; esc = r < .8 ? clamp(r * 1.62, .5, 1) : clamp(r * .8, .78, 1.3); dy = r < .8 ? -.28 : -.86; this.pontos(h); }, pontos(h) { po.material.uniforms.px.value = h * motor.dpr * 2; },
     cair() { gsap.fromTo(est, { queda: 0 }, { queda: 1, duration: 1.9, ease: 'none' }); },
-    quadro(p, t, dt) {
-      const ab = ss(p, .04, .8); ks.forEach((k, i) => { const o = b.c[k], q = clamp((est.queda * 1.9 - i * .085) / .5, 0, 1), cai = q * q; o.position.y = b.a.y[k] + (1 - cai) * (5 + i * .3) + ab * (i - ks.length * .42) * .34; o.rotation.y = o.userData.giro + ab * (i % 2 ? .9 : -.7) + (1 - cai) * 1.5; o.rotation.x = ab * Math.sin(i * 2.1) * .1; o.visible = q > 0; });
+    quadro(alvo, t, dt) {
+      const p = sua = calmo ? alvo : lerp(sua, alvo, 1 - Math.exp(-dt * 11)), ab = ss(p, .04, .8); ks.forEach((k, i) => { const o = b.c[k], q = clamp((est.queda * 1.9 - i * .085) / .5, 0, 1), cai = q * q; o.position.y = b.a.y[k] + (1 - cai) * (5 + i * .3) + ab * (i - ks.length * .42) * .34; o.rotation.y = o.userData.giro + ab * (i % 2 ? .9 : -.7) + (1 - cai) * 1.5; o.rotation.x = ab * Math.sin(i * 2.1) * .1; o.visible = q > 0; });
       if (ab < .001) empilhar(b.c, ks, () => true); amassar(b.g, est.queda * 1.9, pousos, .3);
       b.s.material.opacity = est.queda * (1 - ab); rato.sx = lerp(rato.sx, rato.x, 1 - Math.exp(-dt * 4)); rato.sy = lerp(rato.sy, rato.y, 1 - Math.exp(-dt * 4));
       gira.rotation.y = -.35 + t * .12 * (calmo ? 0 : 1) + p * 2.6 + rato.sx * .35; gira.rotation.x = rato.sy * .08 + .04; gira.rotation.z = -.06 * (1 - ab); g.scale.setScalar(esc * (1 + ab * .12)); g.position.y = dy + Math.sin(t * 1.1) * .03 + ab * .5; po.material.uniforms.t.value = t; olhar(0, .13);
